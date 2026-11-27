@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+        integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="bg-white">
+
+        <div class="max-w-[1400px] mx-auto px-5 lg:px-11
+                        min-h-[115px] grid grid-cols-3
+                        grid-rows-[60px_50px] items-center
+                        md:min-h-[130px] md:flex md:justify-between
+                        md:gap-6">
+
+            <!-- Logo -->
+            <a href="/index.html" class="col-span-3 justify-self-center
+                           text-[38px] font-extrabold tracking-tight
+                           text-black md:col-span-1 md:justify-self-auto">
+                fiama<span class="text-[#ed5275]">.</span>
+            </a>
+
+            <!-- Phone -->
+            <div class="hidden md:flex items-center gap-4">
+
+                <i class="fa-solid fa-phone text-2xl"></i>
+
+                <div>
+                    <p class="text-gray-600 text-base fontfamily">PHONE</p>
+                    <p class="text-gray-800 text-base fontfamily">+0123-456-789</p>
+                </div>
+
+            </div>
+
+            <!-- Search -->
+            <div class="hidden md:flex items-center border border-gray-300
+                            rounded-full h-[45px] px-6 w-[550px] max-w-full">
+                <input type="text" placeholder="Search here..." class="w-full outline-none text-base bg-transparent">
+
+                <button aria-label="Search">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <circle cx="11" cy="11" r="8" stroke-width="1.5" />
+                        <path d="m17 17 4 4" stroke-width="1.5" stroke-linecap="round" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Cart -->
+            <button id="openCartBtn" class="col-span-2 justify-self-center
+                    flex items-center gap-4
+                    md:col-span-1 md:justify-self-auto">
+
+                <div class="relative">
+                    <i class="fa-solid fa-bag-shopping text-2xl"></i>
+
+                    <span class="absolute -top-3 -right-3
+                        bg-[#ed5275] text-white rounded-full
+                        w-6 h-6 flex items-center justify-center
+                        text-sm">2
+                    </span>
+                </div>
+
+                <div>
+                    <p class="text-gray-600 text-sm fontfamily">YOUR CART</p>
+                    <p class="text-[#ed5275] text-sm fontfamily">$89.25</p>
+                </div>
+            </button>
+
+            <!-- Mobile Menu -->
+            <!-- Mobile Menu Button -->
+            <button id="mobileMenuBtn" class="md:hidden justify-self-end" aria-label="Open menu">
+
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-width="2" stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="menuOverlay" class="fixed inset-0 bg-black/50 z-40 hidden">
+    </div>
+
+    <!-- Mobile Side Menu -->
+    <div id="mobileSideMenu" class="fixed top-0 left-0 h-screen w-[270px] max-w-[85%]
+                bg-white z-50 -translate-x-full
+                transition-transform duration-300 overflow-y-auto">
+
+        <!-- Menu Header -->
+        <div class="flex items-center justify-between px-5 py-6 border-b border-gray-100">
+
+            <a href="/index.html" class="text-[32px] font-extrabold text-black">
+                fiama<span class="text-[#ed5275]">.</span>
+            </a>
+
+            <button id="closeMenuBtn" class="text-2xl text-black" aria-label="Close menu">
+                &times;
+            </button>
+        </div>
+
+        <!-- Search -->
+        <div class="px-5 py-5">
+            <div class="flex items-center bg-gray-100 px-4 h-[46px]">
+                <input type="text" placeholder="Search..." class="w-full bg-transparent outline-none text-sm">
+                <i class="fa-solid fa-magnifying-glass text-gray-600"></i>
+            </div>
+        </div>
+
+
+        <!-- Menu Links -->
+        <ul class="px-5 text-sm text-gray-500">
+
+            <li class="py-5 border-b border-gray-100 fontfamily">
+                <a href="/index.html ">HOME</a>
+            </li>
+
+            <li class="py-5 border-b border-gray-100 fontfamily">
+                <a href="#">ABOUT US</a>
+            </li>
+
+            <li class="py-5 border-b border-gray-100 fontfamily">
+                <a href="/shop.html">SHOP</a>
+            </li>
+
+            <li class="py-5 border-b border-gray-100 fontfamily">
+                <a href="#">NEWS</a>
+            </li>
+
+            <li class="py-5 border-b border-gray-100 fontfamily">
+                <a href="/account.html">PAGES</a>
+            </li>
+
+            <li class="py-5 border-b border-gray-100 fontfamily">
+                <a href="#">CONTACT</a>
+            </li>
+
+        </ul>
+
+        <!-- Account Links -->
+        <div class="px-5 py-5 text-sm text-gray-500">
+
+            <a href="/account.html" class="flex items-center gap-4 py-3 fontfamily">
+                <i class="fa-regular fa-user"></i>
+                My Account
+            </a>
+
+            <a href="/wishlist.html" class="flex items-center gap-4 py-3 fontfamily">
+                <i class="fa-regular fa-heart"></i>
+                Wishlist
+            </a>
+
+            <a href="/cart.html" class="flex items-center gap-4 py-3 fontfamily">
+                <i class="fa-solid fa-bag-shopping"></i>
+                Shopping Cart
+            </a>
+
+        </div>
+
+        <!-- Social Icons -->
+        <div class="flex gap-5 px-5 py-5 border-t border-gray-100 text-gray-500 text-lg">
+
+
+            <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#"><i class="fa-brands fa-pinterest-p"></i></a>
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="hidden md:block sticky top-0 z-[100] border-t border-gray-100 bg-white shadow-sm">
+        <div id="stickyNavInner" class="w-full max-w-[1400px] mx-auto px-5 lg:px-11  min-h-[88px]
+            flex items-center justify-center gap-6">
+
+            <a href="/index.html" id="stickyNavLogo"
+                class="hidden text-[32px] font-extrabold tracking-tight text-black shrink-0">
+                fiama<span class="text-[#ed5275]">.</span>
+            </a>
+            <ul class="flex flex-1 items-center justify-end
+                gap-8 lg:gap-14 text-[17px] text-[#555]">
+
+                <li class="relative group py-5">
+                    <a href="/index.html" class="hover:text-pink-500">
+                        HOME
+                    </a>
+
+                    <ul class="hidden group-hover:block absolute top-full left-0
+                         bg-white w-[240px] shadow-xl border-t-2
+                            border-pink-500 z-50">
+
+                        <li class="px-10 py-4 text-gray-500 hover:text-pink-500 fontfamily">
+                            Home Style - 01
+                        </li>
+
+                        <li class="px-10 py-4 text-gray-500 hover:text-pink-500 fontfamily">
+                            Home Style - 02
+                        </li>
+
+                        <li class="px-10 py-4 text-gray-500 hover:text-pink-500 fontfamily">
+                            Home Style - 03
+                        </li>
+
+                        <li class="px-10 py-4 text-gray-500 hover:text-pink-500 fontfamily">
+                            Home Style - 04
+                        </li>
+
+                    </ul>
+                </li>
+                <li class="relative group py-5">
+                    <a href="/account.html" class="hover:text-[#ed5275] fontfamily">PAGES</a>
+
+                    <div class="hidden group-hover:grid absolute top-full left-[50vw]
+                        -translate-x-1/2 w-[1200px] max-w-[calc(100vw-40px)] max-w-[1425px]
+                        bg-white shadow-xl border-t-2 border-[#ed5275]
+                        grid-cols-4 gap-10 p-10 z-50">
+
+                        <div>
+                            <h3 class="bg-gray-50 p-3 mb-5 hover:text-pink-500 fontfamily">Inner Pages</h3>
+                            <ul class="space-y-6">
+                                <li class="hover:text-pink-500 fontfamily">About Us</li>
+                                <li class="hover:text-pink-500 fontfamily">Portfolio</li>
+                                <li class="hover:text-pink-500 fontfamily">Portfolio - 02</li>
+                                <li class="hover:text-pink-500 fontfamily">Portfolio Details</li>
+                                <li class="hover:text-pink-500 fontfamily">FAQ</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h3 class="bg-gray-50 p-3 mb-5 hover:text-pink-500 fontfamily">Inner Pages</h3>
+                            <ul class="space-y-6">
+                                <li class="hover:text-pink-500 fontfamily">Google Map Locations</li>
+                                <li class="hover:text-pink-500 fontfamily">404</li>
+                                <li class="hover:text-pink-500 fontfamily">Contact</li>
+                                <li class="hover:text-pink-500 fontfamily">Coming Soon</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h3 class="bg-gray-50 p-3 mb-5 hover:text-pink-500">Shop Pages</h3>
+                            <ul class="space-y-6">
+                                <li class="hover:text-pink-500">Shop</li>
+                                <li class="hover:text-pink-500">Shop Grid</li>
+                                <li class="hover:text-pink-500">Shop Left sidebar</li>
+                                <li class="hover:text-pink-500">Shop right sidebar</li>
+                                <li class="hover:text-pink-500">Shop details</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h3 class="bg-gray-50 p-3 mb-5 hover:text-pink-500">Blog Pages</h3>
+                            <ul class="space-y-6">
+                                <li class="hover:text-pink-500">News</li>
+                                <li class="hover:text-pink-500">News Grid</li>
+                                <li class="hover:text-pink-500">News Left sidebar</li>
+                                <li class="hover:text-pink-500">News Right sidebar</li>
+                                <li class="hover:text-pink-500">News details</li>
+                            </ul>
+                        </div>
+
+                    </div>
+                </li>
+                <li class="relative group py-5">
+                    <a href="/shop.html" class="hover:text-[#ed5275]">SHOP</a>
+
+                    <ul class="hidden group-hover:block absolute top-full left-0
+                        w-[240px] bg-white shadow-xl border-t-2 border-[#ed5275]
+                        py-5 px-9 z-50 space-y-6 text-[#777]">
+
+                        <li class="hover:text-[#ed5275] cursor-pointer">Shop</li>
+                        <li class="hover:text-[#ed5275] cursor-pointer">Shop Grid</li>
+                        <li class="hover:text-[#ed5275] cursor-pointer">Shop Left sidebar</li>
+                        <li class="hover:text-[#ed5275] cursor-pointer">Shop right sidebar</li>
+                        <li class="hover:text-[#ed5275] cursor-pointer">Shop details</li>
+                        <li class="relative group/sub cursor-pointer hover:text-[#ed5275]">
+                            Other Pages<i class="fa-solid fa-chevron-right"></i>
+
+                            <ul class="hidden group-hover/sub:block absolute left-full top-0
+                                    w-[240px] bg-white shadow-xl border-t-2 border-[#ed5275]
+                                    py-5 px-9 z-50 space-y-6 text-[#777]">
+
+                                <li class="hover:text-[#ed5275] fontfamily">
+                                    <a href="./cart.html">Cart</a>
+                                </li>
+                                <li class="hover:text-[#ed5275] fontfamily">
+                                    <a href="./wishlist.html">Wishlist</a>
+                                </li>
+                                <li class="hover:text-[#ed5275] fontfamily">
+                                    <a href="./checkout.html">Checkout</a>
+                                </li>
+                                <li class="hover:text-[#ed5275] fontfamily">Order Tracking</li>
+                                <li class="hover:text-[#ed5275] fontfamily">
+                                    <a href="./account.html">My Account</a>
+                                </li>
+                                <li class="hover:text-[#ed5275]">
+                                    <a href="./login.html">Sign in</a>
+                                </li>
+                                <li class="hover:text-[#ed5275] fontfamily">
+                                    <a href="./register.html">Register</a>
+                                </li>
+
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+                <li class="relative group py-5">
+                    <a href="#" class="hover:text-[#ed5275]">PORTFOLIO</a>
+
+                    <ul class="hidden group-hover:block absolute top-full left-0
+                       w-[240px] bg-white shadow-xl border-t-2 border-[#ed5275]
+                       py-5 px-9 z-50 space-y-6 text-[#777]">
+
+                        <li class="hover:text-[#ed5275] cursor-pointer">Portfolio</li>
+                        <li class="hover:text-[#ed5275] cursor-pointer">Portfolio - 02</li>
+                        <li class="hover:text-[#ed5275] cursor-pointer">Portfolio Details</li>
+
+                    </ul>
+                </li>
+                <li class="relative group py-5">
+                    <a href="#" class="hover:text-[#ed5275]">NEWS</a>
+
+                    <ul class="hidden group-hover:block absolute top-full right-0
+                        w-[240px] bg-white shadow-xl border-t-2 border-[#ed5275]
+                        py-5 px-9 z-50 space-y-6 text-[#777]">
+
+                        <li class="hover:text-[#ed5275] cursor-pointer">News</li>
+                        <li class="hover:text-[#ed5275] cursor-pointer">News Grid</li>
+                        <li class="hover:text-[#ed5275] cursor-pointer">News Left sidebar</li>
+                        <li class="hover:text-[#ed5275] cursor-pointer">News Right sidebar</li>
+                        <li class="hover:text-[#ed5275] cursor-pointer">News details</li>
+
+                    </ul>
+                </li>
+                <li><a href="#" class="hover:text-[#ed5275]">CONTACT</a></li>
+
+            </ul>
+        </div>
+    </nav>
+
+    <section class="w-full h-[160px] bg-[#f1f1f1] flex flex-col items-center justify-center fontfamily">
+
+        <h1 class="text-[40px] font-bold text-black leading-tight mb-2 fontfamily">
+            Checkout
+        </h1>
+
+        <div class="flex items-center gap-4 text-[18px] text-black fontfamily">
+            <a href="./index.html">Home</a>
+
+            <i class="fa-solid fa-chevron-right text-sm"></i>
+
+            <span>Checkout</span>
+        </div>
+
+    </section>
+
+
+    <section class="max-w-[1350px] mx-auto px-5 py-16 fontfamily">
+
+        <!-- LOGIN NOTICE -->
+        <div class="bg-[#f7f7f7] px-5 py-4 mb-3 text-sm fontfamily">
+            Returning customer?
+            <button id="showLogin" class="text-[#ed5275]">
+                Click here to login
+            </button>
+        </div>
+
+        <!-- LOGIN BOX -->
+        <div id="loginBox" class="hidden border border-gray-200 p-5 mb-5">
+
+            <p class="text-sm mb-5 fontfamily2">Please login your account.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                <div class="relative">
+                    <input type="text" placeholder="Enter your name"
+                        class="w-full bg-[#f7f7f7] px-4 py-3 text-sm outline-none">
+                    <i class="fa-solid fa-user absolute right-4 top-4 text-[#ed5275]"></i>
+                </div>
+
+                <div class="relative">
+                    <input type="email" placeholder="Enter email address"
+                        class="w-full bg-[#f7f7f7] px-4 py-3 text-sm outline-none">
+                    <i class="fa-solid fa-envelope absolute right-4 top-4 text-[#ed5275]"></i>
+                </div>
+
+            </div>
+
+            <div class="flex items-center gap-3 mt-5">
+                <button class="bg-[#ed5275] text-white px-8 py-3 text-sm">
+                    LOGIN
+                </button>
+
+                <label class="text-xs text-gray-500">
+                    <input type="checkbox"> Remember me
+                </label>
+            </div>
+
+            <p class="fontfamily2 text-sm mt-5 cursor-pointer hover:text-[#ed5275]">
+                Lost your password?
+            </p>
+
+        </div>
+
+
+        <!-- COUPON NOTICE -->
+        <div class="bg-[#f7f7f7] px-5 py-4 mb-3 text-sm fontfamily">
+            Have a coupon?
+            <button id="showCoupon" class="text-[#ed5275]">
+                Click here to enter your code
+            </button>
+        </div>
+
+        <!-- COUPON BOX -->
+        <div id="couponBox" class="hidden border border-gray-200 p-5">
+
+            <p class="text-sm mb-5 fontfamily2">
+                If you have a coupon code, please apply it below.
+            </p>
+
+            <input type="text" placeholder="Coupon code"
+                class="w-full bg-[#f7f7f7] px-4 py-3 text-sm outline-none mb-5">
+
+            <button class="bg-[#555] hover:bg-[#ed5275] text-white px-8 py-3 text-sm transition">
+                APPLY COUPON
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <section class="max-w-[1350px] mx-auto px-5 py-8 fontfamily">
+
+        <h3 class="text-sm border-b border-gray-200 w-fit pb-3 mb-5">
+            Billing Details
+        </h3>
+
+        <div class="border border-gray-200 p-5 md:p-8">
+
+            <p class="text-sm mb-5">Personal Information</p>
+
+            <!-- Personal Information -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+                <div class="relative">
+                    <input type="text" placeholder="First name"
+                        class="w-full bg-[#f7f7f7] px-4 py-3 text-xs outline-none">
+                    <i class="fa-solid fa-user absolute right-4 top-4 text-[#ed5275]"></i>
+                </div>
+
+                <div class="relative">
+                    <input type="text" placeholder="Last name"
+                        class="w-full bg-[#f7f7f7] px-4 py-3 text-xs outline-none">
+                    <i class="fa-solid fa-user absolute right-4 top-4 text-[#ed5275]"></i>
+                </div>
+
+                <div class="relative">
+                    <input type="email" placeholder="email address"
+                        class="w-full bg-[#f7f7f7] px-4 py-3 text-xs outline-none">
+                    <i class="fa-solid fa-envelope absolute right-4 top-4 text-[#ed5275]"></i>
+                </div>
+
+                <div class="relative">
+                    <input type="tel" placeholder="phone number"
+                        class="w-full bg-[#f7f7f7] px-4 py-3 text-xs outline-none">
+                    <i class="fa-solid fa-phone absolute right-4 top-4 text-[#ed5275]"></i>
+                </div>
+
+                <div class="relative">
+                    <input type="text" placeholder="Company name (optional)"
+                        class="w-full bg-[#f7f7f7] px-4 py-3 text-xs outline-none">
+                    <i class="fa-solid fa-globe absolute right-4 top-4 text-[#ed5275]"></i>
+                </div>
+
+                <div class="relative">
+                    <input type="text" placeholder="Company address (optional)"
+                        class="w-full bg-[#f7f7f7] px-4 py-3 text-xs outline-none">
+                    <i class="fa-solid fa-globe absolute right-4 top-4 text-[#ed5275]"></i>
+                </div>
+
+            </div>
+
+            <!-- Country -->
+            <div class="mt-5">
+                <label class="block text-xs mb-2">Country</label>
+
+                <div class="relative w-full md:w-[235px]">
+                    <select
+                        class="appearance-none w-full border border-gray-200 bg-white px-3 py-3 text-xs outline-none cursor-pointer">
+                        <option value="">Select Country</option>
+                        <option>India</option>
+                        <option>United States</option>
+                        <option>United Kingdom</option>
+                        <option>Canada</option>
+                        <option>Australia</option>
+                        <option>Pakistan</option>
+                        <option>United Arab Emirates</option>
+                        <option>Germany</option>
+                        <option>France</option>
+                        <option>Japan</option>
+                    </select>
+
+                    <i
+                        class="fa-solid fa-arrow-down absolute right-3 top-4 text-[#ed5275] text-xs pointer-events-none"></i>
+                </div>
+            </div>
+
+            <!-- Address -->
+            <div class="mt-5">
+
+                <label class="block text-xs mb-3">Address</label>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+                    <input type="text" placeholder="House number and street name"
+                        class="w-full bg-[#f7f7f7] px-4 py-3 text-xs outline-none">
+
+                    <input type="text" placeholder="Apartment, suite, unit etc. (optional)"
+                        class="w-full bg-[#f7f7f7] px-4 py-3 text-xs outline-none">
+
+                </div>
+
+            </div>
+
+            <!-- City State Zip -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 mt-5">
+
+                <div>
+                    <label class="block text-xs mb-2">Town / City</label>
+                    <input type="text" placeholder="City" class="w-full bg-[#f7f7f7] px-4 py-3 text-xs outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs mb-2">State</label>
+                    <input type="text" placeholder="State" class="w-full bg-[#f7f7f7] px-4 py-3 text-xs outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs mb-2">Zip</label>
+                    <input type="text" placeholder="Zip" class="w-full bg-[#f7f7f7] px-4 py-3 text-xs outline-none">
+                </div>
+
+            </div>
+
+            <!-- Create Account -->
+            <div class="mt-5">
+                <label class="text-xs cursor-pointer">
+                    <input type="checkbox">
+                    Create an account?
+                </label>
+            </div>
+
+            <!-- Order Notes -->
+            <div class="mt-5">
+                <label class="block text-xs mb-3">Order Notes (optional)</label>
+
+                <div class="relative">
+                    <textarea rows="4" placeholder="Notes about your order, e.g. special notes for delivery."
+                        class="w-full bg-[#f7f7f7] px-4 py-4 text-xs outline-none resize-y"></textarea>
+
+                    <i class="fa-solid fa-pen absolute right-4 top-4 text-[#ed5275]"></i>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section class="max-w-[1350px] mx-auto px-5 py-10 fontfamily">
+
+        <div class="grid grid-cols-1 lg:grid-cols-[1.4fr_1fr] gap-10 lg:gap-48">
+
+            <!-- LEFT: PAYMENT METHOD -->
+            <div>
+
+                <h2 class="text-lg border-b border-gray-200 pb-2 mb-7">
+                    Payment Method
+                </h2>
+
+                <div class="border border-gray-300">
+
+                    <!-- Check Payments -->
+                    <label class="flex items-center gap-3 px-5 py-5 border-b border-gray-300 cursor-pointer">
+                        <input type="radio" name="payment" class="w-4 h-4 accent-[#ed5275]">
+                        <span class="text-base">Check payments</span>
+                    </label>
+
+                    <!-- Cash on Delivery -->
+                    <label class="flex items-center gap-3 px-5 py-5 border-b border-gray-300 cursor-pointer">
+                        <input type="radio" name="payment" class="w-4 h-4 accent-[#ed5275]">
+                        <span class="text-base">Cash on delivery</span>
+                    </label>
+
+                    <!-- PayPal -->
+                    <label class="flex items-center gap-3 px-5 py-5 cursor-pointer">
+                        <input type="radio" name="payment" class="w-4 h-4 accent-[#ed5275]">
+                        <span class="text-base">PayPal</span>
+
+                        <img src="./src/images/payment.png" class="w-[120px] h-auto object-contain"
+                            alt="Payment methods">
+                    </label>
+
+                </div>
+
+                <!-- Privacy Text -->
+                <p class="text-sm leading-6 mt-7">
+                    Your personal data will be used to process your order, support your experience
+                    throughout this website, and for other purposes described in our privacy policy.
+                </p>
+
+                <!-- Place Order -->
+                <button
+                    class="bg-[#ed5275] hover:bg-[#555] text-white text-base font-semibold px-10 py-4 mt-7 transition">
+                    PLACE ORDER
+                </button>
+
+            </div>
+
+
+            <!-- RIGHT: CART TOTALS -->
+            <div>
+
+                <h2 class="text-lg border-b border-gray-200 pb-2 mb-7">
+                    Cart Totals
+                </h2>
+
+                <div class="text-sm">
+
+                    <div class="flex justify-between items-center py-3 border-b border-gray-300 gap-3">
+                        <span>Brake Conversion Kit <b>x 2</b></span>
+                        <span>$298.00</span>
+                    </div>
+
+                    <div class="flex justify-between items-center py-3 border-b border-gray-300 gap-3">
+                        <span>OE Replica Wheels <b>x 2</b></span>
+                        <span>$170.00</span>
+                    </div>
+
+                    <div class="flex justify-between items-center py-3 border-b border-gray-300 gap-3">
+                        <span>Wheel Bearing Retainer <b>x 2</b></span>
+                        <span>$150.00</span>
+                    </div>
+
+                    <div class="flex justify-between items-center py-3 border-b border-gray-300 gap-3">
+                        <span>Shipping and Handling</span>
+                        <span>$15.00</span>
+                    </div>
+
+                    <div class="flex justify-between items-center py-3 border-b border-gray-300 gap-3">
+                        <span>Vat</span>
+                        <span>$00.00</span>
+                    </div>
+
+                    <div
+                        class="flex justify-between items-center py-3 border-b border-gray-300 font-bold text-base gap-3">
+                        <span>Order Total</span>
+                        <span>$633.00</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class=" py-10 overflow-hidden bg-[#f1f1f1]">
+        <div class="swiper logoSwiper cursor-grab active:cursor-grabbing">
+            <div class="swiper-wrapper">
+
+                <div class="swiper-slide flex items-center justify-center">
+                    <img src="./src/images/florist1.png"
+                        class="w-full h-24 object-contain select-none pointer-events-none" alt="Logo 1">
+                </div>
+
+                <div class="swiper-slide flex items-center justify-center">
+                    <img src="./src/images/nature2.png"
+                        class="w-full h-24 object-contain select-none pointer-events-none" alt="Logo 2">
+                </div>
+
+                <div class="swiper-slide flex items-center justify-center">
+                    <img src="./src/images/anna3.png" class="w-full h-24 object-contain select-none pointer-events-none"
+                        alt="Logo 3">
+                </div>
+
+                <div class="swiper-slide flex items-center justify-center">
+                    <img src="./src/images/john4.png" class="w-full h-24 object-contain select-none pointer-events-none"
+                        alt="Logo 4">
+                </div>
+
+                <div class="swiper-slide flex items-center justify-center">
+                    <img src="./src/images/gs5.png" class="w-full h-24 object-contain select-none pointer-events-none"
+                        alt="Logo 5">
+                </div>
+
+                <div class="swiper-slide flex items-center justify-center">
+                    <img src="./src/images/john4.png" class="w-full h-24 object-contain select-none pointer-events-none"
+                        alt="Logo 4">
+                </div>
+
+                <div class="swiper-slide flex items-center justify-center">
+                    <img src="./src/images/nature2.png"
+                        class="w-full h-24 object-contain select-none pointer-events-none" alt="Logo 2">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-[#252525] text-[#999] pt-[70px] pb-6">
+
+        <!-- Main Footer -->
+        <div class="mx-auto px-5 sm:px-8 lg:px-10 grid
+                grid-cols-1 sm:grid-cols-2
+                lg:grid-cols-[repeat(4,1fr)_1.9fr] gap-10" style="max-width: 1400px;">
+            <!-- My Account -->
+            <div>
+                <h3 class="text-white font-medium mb-10">MY ACCOUNT</h3>
+
+                <ul
+                    class="space-y-6 [&>li]:cursor-pointer  [&>li]:duration-700 [&>li:hover]:before:content-['//'] [&>li:hover]:before:mr-3 [&>li:hover]:text-[#ff5a7d] [&>li:hover]:translate-x-2">
+
+                    <li>
+                        <a href="./account.html">
+                            My account
+                        </a>
+                    </li>
+                    <li>
+                        <a href="./checkout.html">Checkout</a>
+                    </li>
+                    <li>Contact us</li>
+                    <li>Shopping Cart</li>
+                    <li>
+                        <a href="./wishlist.html" class="hover:text-[#ed5275] transition">
+                            Wishlist
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Quick Links -->
+            <div>
+                <h3 class="text-white font-medium mb-10">QUICK LINKS</h3>
+                <ul
+                    class="space-y-6 [&>li]:cursor-pointer [&>li]:transition-all [&>li]:duration-700 [&>li]:ease-in-out [&>li:hover]:before:content-['//'] [&>li:hover]:before:mr-3 [&>li:hover]:text-[#ff5a7d] [&>li:hover]:translate-x-2">
+                    <li>Store Location</li>
+                    <li>Orders Tracking</li>
+                    <li>Size Guide</li>
+                    <li>My account</li>
+                    <li>FAQs</li>
+                </ul>
+            </div>
+
+            <!-- Information -->
+            <div>
+                <h3 class="text-white font-medium mb-10">INFORMATION</h3>
+                <ul
+                    class="space-y-6 [&>li]:cursor-pointer [&>li]:transition-all [&>li]:duration-700 [&>li]:ease-in-out [&>li:hover]:before:content-['//'] [&>li:hover]:before:mr-3 [&>li:hover]:text-[#ff5a7d] [&>li:hover]:translate-x-2">
+                    <li>Privacy Page</li>
+                    <li>About us</li>
+                    <li>Careers</li>
+                    <li>Delivery Information</li>
+                    <li>Terms & Conditions</li>
+                </ul>
+            </div>
+
+            <!-- Customer Service -->
+            <div>
+                <h3 class="text-white font-medium mb-10">CUSTOMER SERVICE</h3>
+                <ul
+                    class="space-y-6 [&>li]:cursor-pointer [&>li]:transition-all [&>li]:duration-700 [&>li]:ease-in-out [&>li:hover]:before:content-['//'] [&>li:hover]:before:mr-3 [&>li:hover]:text-[#ff5a7d] [&>li:hover]:translate-x-2">
+                    <li>Shipping Policy</li>
+                    <li>Help & Contact Us</li>
+                    <li>Returns & Refunds</li>
+                    <li>Online Stores</li>
+                    <li>Terms and Conditions</li>
+                </ul>
+            </div>
+
+            <!-- About Shop -->
+            <div>
+                <h3 class="text-white font-medium mb-10 fontfamily">ABOUT OUR SHOP</h3>
+
+                <p class="leading-8 mb-7 fontfamily">
+                    Lorem ipsum dolor sit amet, consectetur adipisicing elit,
+                    sed do eiusmod incididunt ut labore et dolore.
+                </p>
+
+                <p class="mb-3">
+                    <i class="fa-solid fa-location-dot mr-4 fontfamily"></i>
+                    Brooklyn, New York, United States
+                </p>
+
+                <p class="mb-3">
+                    <i class="fa-solid fa-phone mr-4 fontfamily"></i>
+                    +0123-456789
+                </p>
+
+                <p class="mb-7">
+                    <i class="fa-regular fa-envelope mr-4 fontfamily"></i>
+                    example@example.com
+                </p>
+                <img src="./src/images/payment-6.png" alt="">
+
+
+            </div>
+
+        </div>
+
+        <!-- Bottom Footer -->
+        <div class="max-w-[1350px] mx-auto px-5 mt-16 pt-6
+                border-t border-[#3d3d3d] flex justify-between
+                items-center">
+
+            <p class="text-sm fontfamily">© 2026 - JUST FOR YOU</p>
+
+            <div class="flex gap-8">
+                <i class="fa-brands fa-facebook-f"></i>
+                <i class="fa-brands fa-twitter"></i>
+                <i class="fa-brands fa-pinterest-p"></i>
+                <i class="fa-brands fa-instagram"></i>
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <button id="scrollTopBtn" class="group fixed bottom-16 right-10 z-50
+        w-[40px] h-[40px] bg-white rotate-50
+        flex items-center justify-center
+        hover:bg-[#ff5a7d] transition-all duration-500 ">
+
+        <i class="fa-solid fa-angle-up -rotate-50
+            text-black group-hover:text-white transition-colors duration-500 ">
+        </i>
+
+    </button>
+
+    <!-- CART OVERLAY -->
+    <div id="cartOverlay" class="hidden fixed inset-0 bg-black/50 z-[100]">
+    </div>
+
+    <!-- CART SIDEBAR -->
+    <div id="cartSidebar" class="fixed top-0 right-0 w-[80%]  max-w-[410px] h-screen
+        bg-white z-[110] translate-x-full transition-transform
+        duration-500 ease-in-out flex flex-col">
+
+        <!-- HEADER -->
+        <div class="px-10 pt-12 pb-6">
+
+            <div class="flex justify-between items-center">
+                <h2 class="text-xl text-gray-600 font-normal">CART</h2>
+
+                <button id="closeCartBtn" class="text-3xl text-black hover:text-[#ed5275]">
+                    &times;
+                </button>
+            </div>
+
+            <div class="border-b border-gray-200 mt-8"></div>
+        </div>
+
+        <!-- CART ITEMS -->
+        <div class="px-10 flex-1 overflow-y-auto">
+
+            <!-- ITEM 1 -->
+            <div class="flex gap-5 py-6 border-b border-gray-200">
+
+                <div class="relative shrink-0">
+                    <img src="./src/images/rose1.png" class="w-[100px] h-[130px] object-cover">
+
+                    <button class="absolute -top-2 -left-2 bg-white
+                        shadow-md rounded-full w-7 h-7 text-gray-500
+                        hover:text-[#ed5275]">
+                        <i class="fa-regular fa-trash-can text-sm"></i>
+                    </button>
+                </div>
+
+                <div>
+                    <h3 class="text-lg text-gray-600 font-semibold">
+                        Premium Joyful
+                    </h3>
+
+                    <p class="text-lg text-gray-500 mt-3">
+                        1 x $65.00
+                    </p>
+                </div>
+            </div>
+
+            <!-- ITEM 2 -->
+            <div class="flex gap-5 py-6 border-b border-gray-200">
+
+                <div class="relative shrink-0">
+                    <img src="./src/images/rose2.png" class="w-[100px] h-[130px] object-cover">
+
+                    <button class="absolute -top-2 -left-2 bg-white
+                        shadow-md rounded-full w-7 h-7 text-gray-500
+                        hover:text-[#ed5275]">
+                        <i class="fa-regular fa-trash-can text-sm"></i>
+                    </button>
+                </div>
+
+                <div>
+                    <h3 class="text-lg text-gray-600 font-semibold">
+                        The White Rose
+                    </h3>
+
+                    <p class="text-lg text-gray-500 mt-3">
+                        1 x $85.00
+                    </p>
+                </div>
+            </div>
+
+            <!-- ITEM 3 -->
+            <div class="flex gap-5 py-6 border-b border-gray-200">
+
+                <div class="relative shrink-0">
+                    <img src="./src/images/rose3.png" class="w-[100px] h-[130px] object-cover">
+
+                    <button class="absolute -top-2 -left-2 bg-white
+                        shadow-md rounded-full w-7 h-7 text-gray-500
+                        hover:text-[#ed5275]">
+                        <i class="fa-regular fa-trash-can text-sm"></i>
+                    </button>
+                </div>
+
+                <div>
+                    <h3 class="text-lg text-gray-600 font-semibold">
+                        Red Rose Bouquet
+                    </h3>
+
+                    <p class="text-lg text-gray-500 mt-3">
+                        1 x $92.00
+                    </p>
+                </div>
+            </div>
+
+            <!-- ITEM 4 -->
+            <div class="flex gap-5 py-6 border-b border-gray-200">
+
+                <div class="relative shrink-0">
+                    <img src="./src/images/rose4.png" class="w-[100px] h-[130px] object-cover">
+
+                    <button class="absolute -top-2 -left-2 bg-white
+                        shadow-md rounded-full w-7 h-7 text-gray-500
+                        hover:text-[#ed5275]">
+                        <i class="fa-regular fa-trash-can text-sm"></i>
+                    </button>
+                </div>
+
+                <div>
+                    <h3 class="text-lg text-gray-600 font-semibold">
+                        Beautiful Flowers
+                    </h3>
+
+                    <p class="text-lg text-gray-500 mt-3">
+                        1 x $68.00
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- BOTTOM SECTION -->
+        <div class="px-10 pb-8 bg-white">
+
+            <!-- SUBTOTAL -->
+            <div class="flex justify-between items-center
+            border-y border-gray-200 py-5">
+
+                <h3 class="text-xl text-black">Subtotal:</h3>
+
+                <p class="text-xl text-[#ed5275] fontfamily">$310.00</p>
+            </div>
+
+            <!-- BUTTONS -->
+            <div class="flex justify-between gap-5 mt-8">
+
+                <a href="/cart.html" class="bg-[#ed5275] text-white px-6 py-4 fontfamily
+                    text-center font-semibold hover:bg-gray-700
+                    transition w-1/2">
+                    VIEW CART
+                </a>
+
+                <a href="/checkout.html" class="bg-[#555555] text-white px-6 py-4 fontfamily
+                    text-center font-semibold hover:bg-[#ed5275]
+                    transition w-1/2">
+                    CHECKOUT
+                </a>
+
+            </div>
+
+            <!-- SHIPPING TEXT -->
+            <p class="text-lg text-black mt-7 fontfamily">
+                Free Shipping on All Orders Over $100!
+            </p>
+
+        </div>
+
+    </div>
+    <!-- QUICK VIEW POPUP -->
+    <div id="quickViewModal" class="fixed inset-0 z-[200] bg-black/70 hidden items-center justify-center p-3 md:p-6">
+
+        <!-- Popup Main Box -->
+        <div
+            class="relative bg-white w-full max-w-[1200px] h-auto max-h-[90vh] overflow-y-auto overflow-x-hidden p-4 md:p-6">
+            <!-- Close Button -->
+            <button id="closeQuickView"
+                class="absolute top-4 right-4 md:top-6 md:right-6 z-20 bg-[#ed5275] text-white w-10 h-10 md:w-12 md:h-12 text-2xl hover:bg-black transition">
+                &times;
+            </button>
+
+            <!-- Main Content -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-[50px] h-full">
+
+                <!-- Product Image -->
+                <div class="bg-[#f7f7f7] h-[280px] md:h-full flex items-center justify-center">
+                    <img src="./src/images/rose4.png" alt="Pink Flower Tree"
+                        class="w-full h-full object-contain p-5 md:p-10">
+                </div>
+
+                <!-- Product Details -->
+                <div class="flex flex-col justify-start pt-8 md:pt-10">
+
+                    <h2 class="text-2xl md:text-4xl mb-3 font-medium fontfamily">
+                        Pink Flower Tree Red
+                    </h2>
+
+                    <!-- Price and Rating -->
+                    <div class="flex flex-wrap items-center gap-3 md:gap-4 mb-4 md:mb-8">
+                        <span class="text-2xl md:text-3xl text-[#ed5275] fontfamily">$49.00</span>
+
+                        <del class="text-lg md:text-xl text-gray-400 fontfamily">$65.00</del>
+
+                        <div class="text-orange-400 flex gap-1 items-center">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <span class="text-gray-600 fontfamily">(95 Reviews)</span>
+                        </div>
+                    </div>
+
+                    <!-- Description -->
+                    <p class="text-gray-700 leading-7 mb-4 fontfamily">
+                        Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                        Dignissimos repellendus repudiandae incidunt quidem pariatur expedita,
+                        quo quis modi tempore non.
+                    </p>
+
+                    <!-- Color -->
+                    <h3 class="text-lg mb-3 fontfamily">Color</h3>
+
+                    <div class="flex gap-3 mb-7">
+                        <button class="w-8 h-8 rounded-full bg-[#ed5275] border"></button>
+                        <button class="w-8 h-8 rounded-full bg-[#91c653] border"></button>
+                        <button class="w-8 h-8 rounded-full bg-[#7059c7] border"></button>
+                        <button class="w-8 h-8 rounded-full bg-white border"></button>
+                        <button class="w-8 h-8 rounded-full bg-red-600 border"></button>
+                        <button class="w-8 h-8 rounded-full bg-yellow-300 border"></button>
+                    </div>
+
+                    <!-- Size -->
+                    <h3 class="text-lg mb-3 fontfamily">Size</h3>
+
+                    <div class="flex gap-6 mb-5">
+                        <button>S</button>
+                        <button>M</button>
+                        <button>L</button>
+                        <button>XL</button>
+                        <button>XXL</button>
+                    </div>
+
+                    <!-- Quantity and Buttons -->
+                    <div class="flex flex-wrap items-center gap-3 mb-7">
+
+                        <div class="flex items-center bg-[#f7f7f7] h-14">
+                            <button id="quickViewMinus" class="px-5">-</button>
+
+                            <span id="quickViewQty" class="px-3">1</span>
+
+                            <button id="quickViewPlus" class="px-5">+</button>
+                        </div>
+
+                        <button type="button"
+                            class="fontfamily addToCartBtn bg-[#ed5275] text-white px-6 h-14 hover:bg-black transition">
+                            ADD TO CART
+                        </button>
+
+                        <button class="bg-[#f7f7f7] w-14 h-14 text-2xl hover:text-[#ed5275]">
+                            <i class="fa-regular fa-heart"></i>
+                        </button>
+
+                    </div>
+
+                    <!-- Share -->
+                    <div class="text-lg">
+                        Share:
+                        <i class="fa-brands fa-facebook-f ml-3"></i>
+                        <i class="fa-brands fa-twitter ml-3"></i>
+                        <i class="fa-brands fa-pinterest-p ml-3"></i>
+                        <i class="fa-brands fa-instagram ml-3"></i>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- ADD TO CART SUCCESS POPUP -->
+    <div id="addCartModal" class="fixed inset-0 z-[300] bg-black/50 hidden items-center justify-center p-3">
+
+        <div class="relative bg-white w-full max-w-[620px] min-h-[500px] p-6 md:p-10">
+
+            <!-- Close Button -->
+            <button id="closeAddCart" class="absolute top-5 right-5 bg-[#ed5275] text-white w-[50px] h-[50px] text-2xl">
+                &times;
+            </button>
+
+            <!-- Product Details -->
+            <div class="flex flex-col md:flex-row gap-5 md:gap-6">
+
+                <!-- Product Image -->
+                <div class="bg-[#f7f7f7] w-full md:w-[156px] h-[204px] shrink-0">
+                    <img id="addedProductImage" src="./src/images/rose1.png" class="w-full h-full object-contain p-3"
+                        alt="Product">
+                </div>
+
+                <!-- Product Information -->
+                <div class="pt-0 pr-8">
+                    <h2 id="addedProductName" class="text-xl md:text-2xl mb-6 fontfamily ">
+                        Heart 's Desire
+                    </h2>
+
+                    <p class="text-lg md:text-xl whitespace-nowrap fontfamily">
+                        <i class="fa-solid fa-circle-check text-green-600"></i>
+                        Successfully added to your Cart
+                    </p>
+
+                    <div class="flex flex-wrap gap-3 mt-6">
+                        <a href="./cart.html" class="bg-[#ed5275] text-white px-6 py-2 text-lg">
+                            View Cart
+                        </a>
+
+                        <a href="./checkout.html" class="bg-[#555] text-white px-6 py-2 text-lg">
+                            Checkout
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Discount Section -->
+            <div class="border-t border-gray-200 mt-12 pt-10 text-center">
+
+                <p class="text-lg md:text-xl leading-9 fontfamily">
+                    We want to give you 10% discount for your first order,
+                    Use (fiama10) discount code at checkout
+                </p>
+
+                <div class="flex justify-center mt-8">
+                    <img src="./src/images/payment.png" alt="Payment Methods"
+                        class="w-full max-w-[485px] h-auto object-contain">
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>

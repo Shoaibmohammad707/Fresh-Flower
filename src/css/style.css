@@ -1,0 +1,10 @@
+@import "tailwindcss";
+
+/* font family */
+
+.fontfamily{
+        font-family: 'Montserrat', sans-serif;
+}
+.fontfamily2{
+        font-family: 'Poppins', sans-serif;
+}
