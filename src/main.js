@@ -8,24 +8,26 @@ const overlay = document.querySelector('#menuOverlay');
 const openBtn = document.querySelector('#mobileMenuBtn');
 const closeBtn = document.querySelector('#closeMenuBtn');
 
-openBtn.onclick = () => {
-    menu.classList.remove('-translate-x-full');
-    overlay.classList.remove('hidden');
-};
-
-closeBtn.onclick = closeMenu;
-overlay.onclick = closeMenu;
-
 function closeMenu() {
-    menu.classList.add('-translate-x-full');
-    overlay.classList.add('hidden');
+    menu?.classList.add('-translate-x-full');
+    overlay?.classList.add('hidden');
 }
+
+if (openBtn) {
+    openBtn.onclick = () => {
+        menu?.classList.remove('-translate-x-full');
+        overlay?.classList.remove('hidden');
+    };
+}
+if (closeBtn) closeBtn.onclick = closeMenu;
+if (overlay) overlay.onclick = closeMenu;
 
 //  SCROLL TO TOP BUTTON
 
 const scrollTopBtn = document.querySelector('#scrollTopBtn');
 
 window.onscroll = () => {
+    if (!scrollTopBtn) return;
     if (window.scrollY > 100) {
         scrollTopBtn.classList.remove('hidden');
     } else {
@@ -33,7 +35,7 @@ window.onscroll = () => {
     }
 };
 
-scrollTopBtn.onclick = () => {
+if (scrollTopBtn) scrollTopBtn.onclick = () => {
     window.scrollTo({
         top: 0,
         behavior: 'smooth'
@@ -70,18 +72,19 @@ const cartOverlay = document.querySelector('#cartOverlay');
 const openCartBtn = document.querySelector('#openCartBtn');
 const closeCartBtn = document.querySelector('#closeCartBtn');
 
-openCartBtn.onclick = () => {
-    cartSidebar.classList.remove('translate-x-full');
-    cartOverlay.classList.remove('hidden');
-};
-
-closeCartBtn.onclick = closeCart;
-cartOverlay.onclick = closeCart;
-
 function closeCart() {
-    cartSidebar.classList.add('translate-x-full');
-    cartOverlay.classList.add('hidden');
+    cartSidebar?.classList.add('translate-x-full');
+    cartOverlay?.classList.add('hidden');
 }
+
+if (openCartBtn) {
+    openCartBtn.onclick = () => {
+        cartSidebar?.classList.remove('translate-x-full');
+        cartOverlay?.classList.remove('hidden');
+    };
+}
+if (closeCartBtn) closeCartBtn.onclick = closeCart;
+if (cartOverlay) cartOverlay.onclick = closeCart;
 
 // ========================================
 // 5. HERO SLIDER
@@ -155,6 +158,7 @@ function animateText() {
     ];
 
     texts.forEach((text, index) => {
+        if (!text) return;
         text.style.transition = 'none';
         text.style.opacity = '0';
         text.style.transform = 'translateY(30px)';
@@ -202,6 +206,7 @@ if (document.querySelector('#timerDays')) {
 
 // 8. TOP PRODUCTS SLIDER
 // Product Images Swiper
+if (document.querySelector('.topProductSwiper') && typeof Swiper !== 'undefined') {
 const topSwiper = new Swiper('.topProductSwiper', {
 
     slidesPerView: 2,
@@ -222,11 +227,12 @@ const topSwiper = new Swiper('.topProductSwiper', {
     }
 
 });
+}
 
 // 9. LATEST NEWS SLIDER
 // Five News Images Swiper
 
-if (document.querySelector('.latestNewsSwiper')) {
+if (document.querySelector('.latestNewsSwiper') && typeof Swiper !== 'undefined') {
 
     const newsSwiper = new Swiper('.latestNewsSwiper', {
         slidesPerView: 3,
@@ -260,7 +266,7 @@ if (document.querySelector('.latestNewsSwiper')) {
 // 10. LOGO / BRAND SLIDER
 // Brand Logos Swiper
 
-if (document.querySelector('.logoSwiper')) {
+if (document.querySelector('.logoSwiper') && typeof Swiper !== 'undefined') {
     const logoSwiper = new Swiper(".logoSwiper", {
         slidesPerView: 6,
         spaceBetween: 30,
